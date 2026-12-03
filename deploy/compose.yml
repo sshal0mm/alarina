@@ -1,0 +1,62 @@
+name: alarina
+
+x-common: &common
+  restart: unless-stopped
+  networks: [alarina]
+  logging:
+    driver: json-file
+    options:
+      max-size: "20m"
+      max-file: "5"
+
+services:
+  api:
+    <<: *common
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: api
+    container_name: alarina_api
+    image: alarina-api
+    env_file:
+      - .env
+    environment:
+      PORT: "4020"
+      PUBLIC_BASE_URL: https://alarina.sshal0mm.dev
+      DB_PATH: /data/alarina.sqlite
+    volumes:
+      - ./data:/data
+
+  web:
+    <<: *common
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: site
+    container_name: alarina_web
+    image: alarina-web
+    depends_on: [api]
+    environment:
+      NUXT_PUBLIC_CELO_NETWORK: celo
+      NUXT_PUBLIC_API_BASE: ""
+
+  edge:
+    <<: *common
+    image: nginx:1.27.3-alpine
+    container_name: alarina_edge
+    depends_on: [api, web]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+  cloudflared:
+    <<: *common
+    profiles: [tunnel]
+    image: cloudflare/cloudflared:2026.10.3
+    container_name: alarina_tunnel
+    depends_on: [edge]
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+
+networks:
+  alarina: {}

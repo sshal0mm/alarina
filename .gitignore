@@ -1,5 +1,7 @@
 target/
 .env
+deploy/.env
+deploy/data/
 web/.env
 data/*.sqlite
 data/*.sqlite-wal

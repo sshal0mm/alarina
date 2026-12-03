@@ -1,0 +1,13 @@
+.git
+target
+data
+.env
+deploy/.env
+deploy/data
+web/node_modules
+web/.nuxt
+web/.output
+web/.data
+web/.env
+*.log
+.DS_Store
