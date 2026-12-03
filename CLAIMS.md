@@ -30,6 +30,12 @@ Every claim below was measured directly on Celo Sepolia or Celo Mainnet during d
 ## 3. Earlier Celo Sepolia Security Proofs (26–27 Nov 2026)
 - **Leaked session key blocked from raising Permit2 cap:** `grantSession({ calls: [] })` (`0x333b64a0...`) rejected `USDC.approve(PERMIT2, 1000 USDC)` (`This session key is not allowed to make this call`).
 
-## 4. Mainnet Read-Only Measurements (26–27 Nov 2026)
+## 4. Mainnet Read-Only Measurements & Live Registrations
 - Canonical Permit2 (`0x000000000022D473030F116dDEE9F6B43aC78BA3`) is deployed on Celo mainnet.
 - `quoteGrantSession(register: false, agentIdentity: false)` on a brand-new Celo mainnet passkey wallet quotes `9.432844 CELO` for first-time admin key registration.
+- **ERC-8004 Identity Registered on Celo Mainnet (3 Dec 2026, block `84423879`):**
+  - Registry: `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`
+  - Agent ID: **`10234`** (owned by `0x0a8A4A48Bc37E7b45534E7Fc567907fD3A2fcE15`)
+  - Registration tx: `0xa8d84678594e0d847344c4c7b40c92bfaa60aa49292e5ee42b7488e8ab613d35`
+  - Verified on-chain ERC-8021 calldata attribution suffix: `["celo_b4429cac0fa0"]`
+  - `tokenURI`: `https://raw.githubusercontent.com/sshal0mm/alarina/main/web/public/agent.json`

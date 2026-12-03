@@ -14,7 +14,7 @@
 |---|---|---|
 | **Offline Verification (0 keys)** | `make test` (**13/13 Rust tests pass offline**) | [crates/](./crates/) |
 | **Live Health / Catalog** | `GET /` & `GET /api/catalog` (`HTTP 200` JSON) | [routes.rs](./crates/alarina-server/src/routes.rs#L43-L108) |
-| **ERC-8004 Agent Identity** | *Pending Celo Mainnet deploy* | Registering from agent wallet |
+| **ERC-8004 Agent Identity** | **`10234`** (Celo Mainnet · ERC-8021 tagged) | [8004scan #10234](https://www.8004scan.io/agents/celo/10234) · [Mint tx](https://celoscan.io/tx/0xa8d84678594e0d847344c4c7b40c92bfaa60aa49292e5ee42b7488e8ab613d35) · [agent.json](./web/public/agent.json) |
 | **Self Agent ID (Mainnet 42220)** | *Pending Celo Mainnet deploy* | `agent-api.self.xyz/api/agent/info/42220/<id>` |
 | **Loops `ERC-8021` Tag & Agent Wallet** | `celo_b4429cac0fa0` · Agent `0x0a8A4A48Bc37E7b45534E7Fc567907fD3A2fcE15` | [erc8021.rs](./crates/alarina-core/src/erc8021.rs) + registered cold `PayTo` |
 | **Mainnet Settlements & Refusals** | *Pending mainnet deploy* (Sepolia txs in [CLAIMS.md](./CLAIMS.md)) | `make judge-check` |
