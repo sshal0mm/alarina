@@ -1,0 +1,147 @@
+{
+  "chainId": 42220,
+  "permit2Address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+  "payer": "0xac2F3c2A2B931B16ebd7BC7567b2272B98A7a2A2",
+  "payTo": "0x1111111111111111111111111111111111111111",
+  "spender": "0x6E0D3eE85b79DC5a41f0249E96621D0f8b28953F",
+  "token": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+  "amount": "6000000",
+  "nonce": "123456789",
+  "deadline": "1800000000",
+  "validAfter": "1700000000",
+  "dummySig": "0xababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+  "witnessTypeString": "Witness witness)TokenPermissions(address token,uint256 amount)Witness(address to,uint256 validAfter)",
+  "witnessHash": "0xf9edaa8033179a911f8403a1951dcedb00388c2d9d805dc04dd34da8126246ca",
+  "eip712Digest": "0x3d7220eefe507282eb3b66ae8e983b37b2ee4a71ded45a18875a6d93086406b4",
+  "permit2Calldata": "0x137c29fe000000000000000000000000ceba9300f2b948710d2653dd7b07f33a8b32118c00000000000000000000000000000000000000000000000000000000005b8d8000000000000000000000000000000000000000000000000000000000075bcd15000000000000000000000000000000000000000000000000000000006b49d200000000000000000000000000111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000005b8d80000000000000000000000000ac2f3c2a2b931b16ebd7bc7567b2272b98a7a2a2f9edaa8033179a911f8403a1951dcedb00388c2d9d805dc04dd34da8126246ca000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000001e000000000000000000000000000000000000000000000000000000000000000645769746e657373207769746e65737329546f6b656e5065726d697373696f6e73286164647265737320746f6b656e2c75696e7432353620616d6f756e74295769746e657373286164647265737320746f2c75696e743235362076616c6964416674657229000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000041ababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab00000000000000000000000000000000000000000000000000000000000000",
+  "erc8021": {
+    "singleCode": "alarina",
+    "singleHex": "0x616c6172696e61070080218021802180218021802180218021",
+    "multiCodes": [
+      "lh_code_1",
+      "alarina"
+    ],
+    "multiHex": "0x6c685f636f64655f312c616c6172696e61110080218021802180218021802180218021"
+  },
+  "challenge": {
+    "x402Version": 2,
+    "error": "payment required",
+    "resource": {
+      "url": "https://alarina.sshal0mm.dev/api/checkout/launch"
+    },
+    "description": "Alárìnà Pro Launch ($6)",
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:42220",
+        "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "6000000",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USDC",
+          "version": "2",
+          "assetTransferMethod": "permit2-exact",
+          "spenderAddress": "0x6E0D3eE85b79DC5a41f0249E96621D0f8b28953F"
+        }
+      },
+      {
+        "scheme": "exact",
+        "network": "eip155:42220",
+        "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "6000000",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USDC",
+          "version": "2",
+          "assetTransferMethod": "eip3009"
+        }
+      }
+    ]
+  },
+  "xPaymentHeader": "eyJ4NDAyVmVyc2lvbiI6MiwicGF5bG9hZCI6eyJmcm9tIjoiMHhhYzJGM2MyQTJCOTMxQjE2ZWJkN0JDNzU2N2IyMjcyQjk4QTdhMkEyIiwic2lnbmF0dXJlIjoiMHhhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiIiwicGVybWl0Ijp7InBlcm1pdHRlZCI6eyJ0b2tlbiI6IjB4Y2ViQTkzMDBmMmI5NDg3MTBkMjY1M2REN0IwN2YzM0E4QjMyMTE4QyIsImFtb3VudCI6IjYwMDAwMDAifSwic3BlbmRlciI6IjB4NkUwRDNlRTg1Yjc5REM1YTQxZjAyNDlFOTY2MjFEMGY4YjI4OTUzRiIsIm5vbmNlIjoiMTIzNDU2Nzg5IiwiZGVhZGxpbmUiOiIxODAwMDAwMDAwIiwid2l0bmVzcyI6eyJ0byI6IjB4MTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSIsInZhbGlkQWZ0ZXIiOiIxNzAwMDAwMDAwIn19LCJwZXJtaXQyQXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHhhYzJGM2MyQTJCOTMxQjE2ZWJkN0JDNzU2N2IyMjcyQjk4QTdhMkEyIiwicGVybWl0dGVkIjp7InRva2VuIjoiMHhjZWJBOTMwMGYyYjk0ODcxMGQyNjUzZEQ3QjA3ZjMzQThCMzIxMThDIiwiYW1vdW50IjoiNjAwMDAwMCJ9LCJzcGVuZGVyIjoiMHg2RTBEM2VFODViNzlEQzVhNDFmMDI0OUU5NjYyMUQwZjhiMjg5NTNGIiwibm9uY2UiOiIxMjM0NTY3ODkiLCJkZWFkbGluZSI6IjE4MDAwMDAwMDAiLCJ3aXRuZXNzIjp7InRvIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidmFsaWRBZnRlciI6IjE3MDAwMDAwMDAifX19LCJhY2NlcHRlZCI6eyJzY2hlbWUiOiJleGFjdCIsIm5ldHdvcmsiOiJlaXAxNTU6NDIyMjAiLCJhc3NldCI6IjB4Y2ViQTkzMDBmMmI5NDg3MTBkMjY1M2REN0IwN2YzM0E4QjMyMTE4QyIsInBheVRvIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiYW1vdW50IjoiNjAwMDAwMCIsIm1heFRpbWVvdXRTZWNvbmRzIjozMDAsImV4dHJhIjp7Im5hbWUiOiJVU0RDIiwidmVyc2lvbiI6IjIiLCJhc3NldFRyYW5zZmVyTWV0aG9kIjoicGVybWl0Mi1leGFjdCIsInNwZW5kZXJBZGRyZXNzIjoiMHg2RTBEM2VFODViNzlEQzVhNDFmMDI0OUU5NjYyMUQwZjhiMjg5NTNGIn19fQ==",
+  "decodedByAltana": {
+    "rail": "permit2-witness",
+    "payer": "0xac2F3c2A2B931B16ebd7BC7567b2272B98A7a2A2",
+    "amount": "6000000",
+    "token": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+    "signature": "0xababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+    "chainId": 42220,
+    "permit": {
+      "permitted": {
+        "token": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+        "amount": "6000000"
+      },
+      "spender": "0x6E0D3eE85b79DC5a41f0249E96621D0f8b28953F",
+      "nonce": "123456789",
+      "deadline": "1800000000",
+      "witness": {
+        "to": "0x1111111111111111111111111111111111111111",
+        "validAfter": "1700000000"
+      }
+    },
+    "accepted": {
+      "scheme": "exact",
+      "network": "eip155:42220",
+      "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+      "payTo": "0x1111111111111111111111111111111111111111",
+      "amount": "6000000",
+      "maxTimeoutSeconds": 300,
+      "extra": {
+        "name": "USDC",
+        "version": "2",
+        "assetTransferMethod": "permit2-exact",
+        "spenderAddress": "0x6E0D3eE85b79DC5a41f0249E96621D0f8b28953F"
+      }
+    },
+    "raw": {
+      "x402Version": 2,
+      "payload": {
+        "from": "0xac2F3c2A2B931B16ebd7BC7567b2272B98A7a2A2",
+        "signature": "0xababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+        "permit": {
+          "permitted": {
+            "token": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+            "amount": "6000000"
+          },
+          "spender": "0x6E0D3eE85b79DC5a41f0249E96621D0f8b28953F",
+          "nonce": "123456789",
+          "deadline": "1800000000",
+          "witness": {
+            "to": "0x1111111111111111111111111111111111111111",
+            "validAfter": "1700000000"
+          }
+        },
+        "permit2Authorization": {
+          "from": "0xac2F3c2A2B931B16ebd7BC7567b2272B98A7a2A2",
+          "permitted": {
+            "token": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+            "amount": "6000000"
+          },
+          "spender": "0x6E0D3eE85b79DC5a41f0249E96621D0f8b28953F",
+          "nonce": "123456789",
+          "deadline": "1800000000",
+          "witness": {
+            "to": "0x1111111111111111111111111111111111111111",
+            "validAfter": "1700000000"
+          }
+        }
+      },
+      "accepted": {
+        "scheme": "exact",
+        "network": "eip155:42220",
+        "asset": "0xcebA9300f2b948710d2653dD7B07f33A8B32118C",
+        "payTo": "0x1111111111111111111111111111111111111111",
+        "amount": "6000000",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USDC",
+          "version": "2",
+          "assetTransferMethod": "permit2-exact",
+          "spenderAddress": "0x6E0D3eE85b79DC5a41f0249E96621D0f8b28953F"
+        }
+      }
+    }
+  }
+}

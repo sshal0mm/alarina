@@ -1,0 +1,38 @@
+{
+  "name": "alarina-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "dev": "nuxt dev",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
+    "@nuxt/fonts": "^0.14.0",
+    "@reown/appkit": "2.0.0",
+    "@reown/appkit-adapter-wagmi": "2.0.0",
+    "@selfxyz/agent-sdk": "latest",
+    "@tailwindcss/vite": "^4.3.4",
+    "@wagmi/connectors": "^8.2.4",
+    "@wagmi/core": "^3.6.9",
+    "lucide-vue-next": "^1.0.0",
+    "nuxt": "^4.5.1",
+    "qrcode": "^1.5.4",
+    "tailwindcss": "^4.3.3",
+    "viem": "^2.23.0"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.9"
+  },
+  "browserslist": [
+    "defaults"
+  ],
+  "packageManager": "pnpm@10.28.0"
+}

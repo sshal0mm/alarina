@@ -1,0 +1,34 @@
+# Alárìnà
+
+> Verified-human digital subscription storefront and autonomous Permit2 renewal agent on Celo (Rust backend + Nuxt 4 web UI).
+
+## Live Catalog (NullBot — Launch Campaign `launch-2026-12`)
+- `nullbot-pro-3d` (3 days): $1 verified launch / $1.50 standard (~33% off) — Available
+- `nullbot-pro-30d` (30 days): $7 verified launch / $10 standard (30% off) — Available
+- `nullbot-max-30d` (30 days): $17.50 verified launch / $25 standard (30% off) — Available
+- `nullbot-elite-30d` (30 days): $28 verified launch / $40 standard — Unavailable
+- `nullbot-prime-30d` (30 days): $42 verified launch / $60 standard — Unavailable
+
+## Verification & Checkout Rules
+- One verified launch discount per human across all plans, enforced by Self Agent ID (`humanNullifier`) + `ownerOf(agentId) == x402Payer`.
+- Default verified launch path: MiniPay or any Celo wallet (`$0` CELO needed, gasless EIP-3009 USDC/USDT).
+- Opt-in auto-renew path: Altana Passkey wallet with `calls: []` + bounded Permit2 allowance (`PermitWitnessTransferFrom`, B402 witness) so the background worker settles renewals up to the cap until revoked.
+
+## HTTP API & MCP Endpoints
+- `GET /api/status`: Live network, ERC-8021 attribution codes, MCP URL, and per-offer voucher stock
+- `GET /api/catalog`: Live offers, micro-USD prices, `available` flag, and stock counts
+- `GET /api/runs`: Public settled orders ledger (bearer voucher codes redacted)
+- `GET /api/orders/{tx_hash}`: Lookup redacted order receipt by transaction hash
+- `GET /api/orders/id/{order_id}`: Order status lookup (used for `202` pending polling)
+- `GET /api/renewals` | `POST /api/renewals` | `POST /api/renewals/{id}/cancel`: Autonomous Permit2 renewal schedules
+- `POST /api/checkout/launch`: Self-verified launch checkout (HTTP 402 quote -> X-PAYMENT + Self EIP-191 headers -> `200` / `202`)
+- `POST /api/checkout/standard`: Standard-price checkout (HTTP 402 quote -> X-PAYMENT -> `200` / `202`)
+- `POST /mcp`: JSON-RPC 2.0 MCP endpoint (`list_plans`, `get_setup_link`, `buy_plan`, `check_order`)
+
+## Site Pages
+- `/`: Storefront & live passes
+- `/sellers/nullbot`: NullBot pass catalog & redemption steps
+- `/connect`: MCP setup for Claude/ChatGPT/Grok
+- `/verify`: Decode ERC-8021 tags & on-chain receipts
+- `/account`: Revoke Altana sessions
+- `/docs`: HTTP API & threat model

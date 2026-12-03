@@ -1,0 +1,13 @@
+[package]
+name = "alarina-verified-payer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Open-source Rust verifier binding a Self Agent ID request to an x402 payer wallet on Celo"
+
+[dependencies]
+alloy = { workspace = true }
+hex = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }

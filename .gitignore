@@ -1,0 +1,12 @@
+target/
+.env
+web/.env
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+web/node_modules/
+web/.nuxt/
+web/.output/
+web/.data/
+*.log
+.DS_Store

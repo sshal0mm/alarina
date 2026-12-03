@@ -1,0 +1,22 @@
+name: alarina
+
+services:
+  alarina:
+    build: .
+    container_name: alarina_server
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:4020:4020"
+    volumes:
+      - alarina_data:/app/data
+    networks:
+      - alarina_net
+
+volumes:
+  alarina_data:
+
+networks:
+  alarina_net:
+    driver: bridge
