@@ -2,7 +2,7 @@
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "Alárìnà",
   "description": "Self-verified human discount storefront and Altana Permit2 autonomous subscription renewal agent on Celo Mainnet, launching with NullBot passes.",
-  "image": "https://raw.githubusercontent.com/sshal0mm/alarina/main/web/public/favicon.svg",
+  "image": "https://raw.githubusercontent.com/sshal0mm/alarina/main/web/public/brand/alarina-logo.png",
   "services": [
     { "name": "web", "endpoint": "https://alarina.sshal0mm.dev" },
     { "name": "MCP", "endpoint": "https://alarina.sshal0mm.dev/mcp", "version": "2025-06-18" },
