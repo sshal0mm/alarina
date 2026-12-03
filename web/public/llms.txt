@@ -3,11 +3,11 @@
 > Verified-human digital subscription storefront and autonomous Permit2 renewal agent on Celo (Rust backend + Nuxt 4 web UI).
 
 ## Live Catalog (NullBot — Launch Campaign `launch-2026-12`)
-- `nullbot-pro-3d` (3 days): $1 verified launch / $1.50 standard (~33% off) — Available
-- `nullbot-pro-30d` (30 days): $7 verified launch / $10 standard (30% off) — Available
-- `nullbot-max-30d` (30 days): $17.50 verified launch / $25 standard (30% off) — Available
-- `nullbot-elite-30d` (30 days): $28 verified launch / $40 standard — Unavailable
-- `nullbot-prime-30d` (30 days): $42 verified launch / $60 standard — Unavailable
+- `nullbot-pro-3d` (3 days): $0.50 Self-verified (50% off) / $1.00 Standard & Altana (no passport) — Available
+- `nullbot-pro-30d` (30 days, $10 retail): $5.00 Self-verified (50% off) / $7.00 Standard & Altana (30% off, no passport) — Available
+- `nullbot-max-30d` (30 days, $25 retail): $12.50 Self-verified (50% off) / $17.50 Standard & Altana (30% off, no passport) — Available
+- `nullbot-elite-30d` (30 days, $40 retail): $20.00 Self-verified / $28.00 Standard — Unavailable
+- `nullbot-prime-30d` (30 days, $60 retail): $30.00 Self-verified / $42.00 Standard — Unavailable
 
 ## Verification & Checkout Rules
 - One verified launch discount per human across all plans, enforced by Self Agent ID (`humanNullifier`) + `ownerOf(agentId) == x402Payer`.

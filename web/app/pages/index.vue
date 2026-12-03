@@ -110,7 +110,7 @@ const faqs = [
   {
     q: "Why is the verified price so much cheaper?",
     short: "Because bots and duplicate accounts cannot drain it.",
-    a: "Launch discounts normally get wiped out by duplicate accounts within hours. Here each real person can claim the launch price once per seller campaign, so merchants can safely offer 30% off.",
+    a: "Launch discounts normally get wiped out by duplicate accounts within hours. Here each real person can claim the Self-verified 50% off launch price once per seller campaign, while Standard and Altana smart-wallet buyers still get 30% off retail with no passport scan.",
   },
   {
     q: "What do I pay with?",

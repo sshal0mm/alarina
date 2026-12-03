@@ -126,7 +126,7 @@ const fmtUsd = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
       <div class="relative flex items-end justify-between gap-3">
         <div>
           <p class="text-[14px] font-medium text-[var(--cotton-muted)]">
-            {{ tierMode === "standard" ? "Standard price" : "Verified launch price" }}
+            {{ tierMode === "standard" ? "Standard / Altana (30% off)" : "Self-verified (50% off)" }}
           </p>
           <p class="num mt-1 text-[40px] font-bold leading-none tracking-[-0.035em] text-[var(--cotton-ink)]">
             ${{ fmtUsd(displayPrice) }}
@@ -137,7 +137,12 @@ const fmtUsd = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
             Standard <span class="line-through">${{ fmtUsd(offer.standardPriceUsd) }}</span>
           </p>
           <p class="num mt-1 inline-block rounded-[2px] bg-[#0d122c] px-2 py-0.5 text-[13px] font-semibold text-gold">
-            Save {{ saving }}%
+            50% off retail
+          </p>
+        </div>
+        <div v-else class="text-right">
+          <p class="num mt-1 inline-block rounded-[2px] bg-[#0d122c] px-2 py-0.5 text-[13px] font-semibold text-gold">
+            30% off retail
           </p>
         </div>
       </div>

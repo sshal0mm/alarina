@@ -605,13 +605,13 @@ const vSteps = computed<[S, S, S, S]>(() => {
               <div class="flex items-center justify-between gap-2">
                 <span class="small-text inline-flex items-center gap-1.5 font-semibold text-gold">
                   <ShieldCheck class="size-4" :stroke-width="1.75" aria-hidden="true" />
-                  <span>Verified launch price</span>
+                  <span>Self-verified launch (50% off)</span>
                 </span>
-                <span class="num rounded-[2px] bg-gold px-2 py-0.5 text-[13px] font-semibold text-[#0b0f26]">Save {{ savingPct }}%</span>
+                <span class="num rounded-[2px] bg-gold px-2 py-0.5 text-[13px] font-semibold text-[#0b0f26]">50% off retail</span>
               </div>
               <span class="num mt-1 text-[34px] font-bold leading-none text-paper">${{ offer.launchPriceUsd }}</span>
               <span class="mt-1 small-text text-muted">
-                MiniPay / any Celo wallet ($0 CELO fee) + quick Self passport scan. Optional Altana passkey auto-renew.
+                MiniPay / any Celo wallet ($0 CELO fee) + quick Self passport scan (1 per person). Optional Altana auto-renew.
               </span>
             </button>
 
@@ -621,13 +621,16 @@ const vSteps = computed<[S, S, S, S]>(() => {
               :data-active="method === 'wallet'"
               @click="switchMethod('wallet')"
             >
-              <span class="small-text inline-flex items-center gap-1.5 font-semibold text-paper">
-                <Wallet class="size-4" :stroke-width="1.75" aria-hidden="true" />
-                <span>Standard wallet</span>
-              </span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="small-text inline-flex items-center gap-1.5 font-semibold text-paper">
+                  <Wallet class="size-4" :stroke-width="1.75" aria-hidden="true" />
+                  <span>Standard / Altana (30% off · no passport)</span>
+                </span>
+                <span class="num rounded-[2px] border border-gold/40 bg-gold/15 px-2 py-0.5 text-[12px] font-semibold text-gold">30% off retail</span>
+              </div>
               <span class="num mt-1 text-[34px] font-bold leading-none text-paper">${{ offer.standardPriceUsd }}</span>
               <span class="mt-1 small-text text-muted">
-                MetaMask, MiniPay, Rabby, Valora, or 500+ wallets on Celo. Sign once, no passport check.
+                MetaMask, MiniPay, Rabby, Altana, or 500+ wallets on Celo. Sign once, no passport check.
               </span>
             </button>
           </div>

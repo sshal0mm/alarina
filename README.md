@@ -26,8 +26,8 @@
 - **Founding Merchant:** **NullBot** (`app.nullbot.io`) — a live Telegram & web automation bot for NFT minting, wallet tracking, and OpenSea tools with existing Nigerian & global users.
 - **The Problem:** When digital products offer launch discounts, a single buyer spins up 20 wallets and drains stock in minutes. Meanwhile, recurring crypto subscriptions stall because standard wallets require manual signatures every cycle, while handing a bot raw keys risks draining the user's wallet.
 - **The Real Job Alárìnà Completes:**
-  1. **Zero-CELO Self-Verified Launch Checkout:** A NullBot user connects MiniPay or any Celo wallet, proves human uniqueness once with the Self app (ZK NFC passport proof, zero PII stored), pays **`$1.00` USDC/USD₮** (`$0` CELO gas) for a **3-day NullBot Pro pass** (or `$7` / `$17.50` for 30-day Pro/Max), and immediately receives a `NULL-*` code redeemed on `app.nullbot.io`. A second wallet or second Self agent from the same person is blocked (`403 LAUNCH_ALREADY_CLAIMED`).
-  2. **Opt-In Autonomous 3-Day Renewals (Altana + Permit2):** Power users and AI assistants (`/mcp`) can connect an **Altana Passkey** wallet, grant a non-custodial session key (`calls: []`), and approve a bounded **Permit2** allowance (e.g. `$4.00` cap). Alárìnà's background worker ([renewals.rs](./crates/alarina-server/src/renewals.rs)) automatically settles 3-day renewals inside that cap until the cap is reached or the user taps **Revoke** on-chain.
+  1. **Zero-CELO Self-Verified Launch Checkout (50% Off):** A NullBot user connects MiniPay or any Celo wallet, proves human uniqueness once with the Self app (ZK NFC passport proof, zero PII stored), pays **`$0.50` USDC/USD₮** (`$0` CELO gas) for a **3-day NullBot Pro pass** (or **`$5.00` / `$12.50`** for 30-day Pro/Max — 50% off NullBot retail), and immediately receives a `NULL-*` code redeemed on `app.nullbot.io` or Telegram `/redeem`. A second wallet or second Self agent from the same person is blocked (`403 LAUNCH_ALREADY_CLAIMED`).
+  2. **Standard & Altana Smart-Wallet Path (30% Off, No Passport) + Auto-Renew:** Users without a passport (and AI assistants via `/mcp`) get **30% off** NullBot retail (`$1.00` 3-day Pro, `$7.00` 30-day Pro, `$17.50` 30-day Max) with any Celo wallet — or connect an **Altana Passkey** wallet, grant a non-custodial session key (`calls: []`), and approve a bounded **Permit2** allowance so [renewals.rs](./crates/alarina-server/src/renewals.rs) automatically settles renewals until the cap is reached or **Revoke** is called on-chain.
 - **User & Volume Accounting:** Revenue settles straight to NullBot's cold `PayTo` address. Team test transactions and independent outside-team buyer transactions will be reported separately once live on mainnet; **no team funds are sent to user wallets**.
 
 ---
@@ -64,13 +64,13 @@ flowchart LR
 
 ## Live Catalog (NullBot)
 
-| Offer ID | Duration | Verified Launch | Standard | Status |
-|---|---|---:|---:|---|
-| `nullbot-pro-3d` | 3 days | **$1.00** | $1.50 | **Available** |
-| `nullbot-pro-30d` | 30 days | **$7.00** | $10.00 | **Available** |
-| `nullbot-max-30d` | 30 days | **$17.50** | $25.00 | **Available** |
-| `nullbot-elite-30d` | 30 days | $28.00 | $40.00 | Unavailable (greyed out) |
-| `nullbot-prime-30d` | 30 days | $42.00 | $60.00 | Unavailable (greyed out) |
+| Offer ID | Duration | NullBot Retail | Standard / Altana (30% off, no passport) | Self-Verified Launch (50% off, 1/human) | Status |
+|---|---|---:|---:|---:|---|
+| `nullbot-pro-3d` | 3 days | — | $1.00 | **$0.50** | **Available** |
+| `nullbot-pro-30d` | 30 days | $10.00 | $7.00 | **$5.00** | **Available** |
+| `nullbot-max-30d` | 30 days | $25.00 | $17.50 | **$12.50** | **Available** |
+| `nullbot-elite-30d` | 30 days | $40.00 | $28.00 | $20.00 | Unavailable (greyed out) |
+| `nullbot-prime-30d` | 30 days | $60.00 | $42.00 | $30.00 | Unavailable (greyed out) |
 
 ---
 

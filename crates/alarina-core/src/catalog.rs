@@ -8,9 +8,9 @@ pub struct StorefrontOffer {
     pub name: String,
     pub duration_days: u32,
     pub description: String,
-    /// Standard price in micro-USD (6 decimals, e.g. 10_000_000 = $10.00)
+    /// Standard / Altana price in micro-USD (30% off NullBot retail, no passport required)
     pub standard_price_micro: u64,
-    /// Configurable Self-verified launch price in micro-USD (30% off standard, once per human across ALL plans)
+    /// Configurable Self-verified launch price in micro-USD (50% off retail, once per human across ALL plans)
     pub launch_price_micro: u64,
     pub available: bool,
     pub code_prefix: String,
@@ -31,11 +31,11 @@ impl Default for LaunchPricingConfig {
     fn default() -> Self {
         Self {
             campaign_id: "launch-2026-12".to_string(),
-            pro_3d_micro: 1_000_000,  // $1.00 vs $1.50 (~33% off)
-            pro_micro: 7_000_000,     // $7.00 vs $10.00 (30% off)
-            max_micro: 17_500_000,    // $17.50 vs $25.00 (30% off)
-            elite_micro: 28_000_000,  // $28.00 vs $40.00 (30% off)
-            prime_micro: 42_000_000,  // $42.00 vs $60.00 (30% off)
+            pro_3d_micro: 500_000,    // $0.50 Self-verified (50% off $1.00 Standard)
+            pro_micro: 5_000_000,     // $5.00 Self-verified (50% off $10.00 NullBot retail; Standard $7.00)
+            max_micro: 12_500_000,    // $12.50 Self-verified (50% off $25.00 NullBot retail; Standard $17.50)
+            elite_micro: 20_000_000,  // $20.00 Self-verified (50% off $40.00 NullBot retail; Standard $28.00)
+            prime_micro: 30_000_000,  // $30.00 Self-verified (50% off $60.00 NullBot retail; Standard $42.00)
         }
     }
 }
@@ -71,7 +71,7 @@ pub fn build_catalog(cfg: &LaunchPricingConfig) -> Vec<StorefrontOffer> {
             name: "NullBot Pro (3-Day Launch Pass)".into(),
             duration_days: 3,
             description: "3-day redeemable NullBot Pro pass built for fast mainnet onboarding and optional autonomous Permit2 renewals.".into(),
-            standard_price_micro: 1_500_000,
+            standard_price_micro: 1_000_000,
             launch_price_micro: cfg.pro_3d_micro,
             available: true,
             code_prefix: "NULL-PRO-3D".into(),
@@ -87,7 +87,7 @@ pub fn build_catalog(cfg: &LaunchPricingConfig) -> Vec<StorefrontOffer> {
             name: "NullBot Pro (30 Days)".into(),
             duration_days: 30,
             description: "30-day redeemable NullBot Pro voucher code. Instant activation on the NullBot dashboard.".into(),
-            standard_price_micro: 10_000_000,
+            standard_price_micro: 7_000_000,
             launch_price_micro: cfg.pro_micro,
             available: true,
             code_prefix: "NULL-PRO-30D".into(),
@@ -103,7 +103,7 @@ pub fn build_catalog(cfg: &LaunchPricingConfig) -> Vec<StorefrontOffer> {
             name: "NullBot Max (30 Days)".into(),
             duration_days: 30,
             description: "30-day redeemable NullBot Max voucher code for high-frequency minting and copy-trading.".into(),
-            standard_price_micro: 25_000_000,
+            standard_price_micro: 17_500_000,
             launch_price_micro: cfg.max_micro,
             available: true,
             code_prefix: "NULL-MAX-30D".into(),
@@ -119,7 +119,7 @@ pub fn build_catalog(cfg: &LaunchPricingConfig) -> Vec<StorefrontOffer> {
             name: "NullBot Elite (30 Days)".into(),
             duration_days: 30,
             description: "30-day redeemable NullBot Elite voucher code for power users and alpha teams.".into(),
-            standard_price_micro: 40_000_000,
+            standard_price_micro: 28_000_000,
             launch_price_micro: cfg.elite_micro,
             available: false,
             code_prefix: "NULL-ELITE-30D".into(),
@@ -135,7 +135,7 @@ pub fn build_catalog(cfg: &LaunchPricingConfig) -> Vec<StorefrontOffer> {
             name: "NullBot Prime (30 Days)".into(),
             duration_days: 30,
             description: "30-day redeemable NullBot Prime voucher code — highest monthly tier.".into(),
-            standard_price_micro: 60_000_000,
+            standard_price_micro: 42_000_000,
             launch_price_micro: cfg.prime_micro,
             available: false,
             code_prefix: "NULL-PRIME-30D".into(),
