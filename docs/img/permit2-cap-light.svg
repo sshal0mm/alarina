@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" role="img" aria-label="How Altana Permit2 connectors work: your passkey grants a calls-empty session key and approves a dollar cap on Permit2. Your assistant calls /mcp, signs a B402 witness wrapped in 98-byte ERC-1271, and Permit2 sends USDC only to NullBot PayTo up to the cap until revoked in one transaction.">
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14182c"/></marker>
+    <marker id="a-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b47608"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#18794e"/></marker>
+  </defs>
+  <rect width="960" height="480" fill="#fbfaf7"/>
+
+  <rect x="24" y="68" width="176" height="94" rx="6" fill="#ffffff" stroke="#c8cde0" stroke-width="1.5"/>
+  <text x="112" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#14182c">chat app</text>
+  <text x="112" y="122" text-anchor="middle" font-size="11.5" fill="#4f5878">Claude, ChatGPT,</text>
+  <text x="112" y="140" text-anchor="middle" font-size="11.5" fill="#4f5878">Grok, renewals.rs</text>
+
+  <rect x="268" y="68" width="192" height="94" rx="6" fill="#fff8e7" stroke="#b47608" stroke-width="1.5"/>
+  <text x="364" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#14182c">Alárìnà /mcp</text>
+  <text x="364" y="122" text-anchor="middle" font-size="11.5" fill="#b47608">98-byte ERC-1271</text>
+  <text x="364" y="140" text-anchor="middle" font-size="11.5" fill="#4f5878">sig || keyHash || 00</text>
+
+  <rect x="528" y="68" width="192" height="94" rx="6" fill="#edf9f3" stroke="#18794e" stroke-width="1.5"/>
+  <text x="624" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#14182c">Permit2 contract</text>
+  <text x="624" y="122" text-anchor="middle" font-size="11.5" fill="#18794e">0x0000...78BA3</text>
+  <text x="624" y="140" text-anchor="middle" font-size="11.5" fill="#4f5878">reverts past cap</text>
+
+  <rect x="784" y="68" width="152" height="94" rx="6" fill="#ffffff" stroke="#c8cde0" stroke-width="1.5"/>
+  <text x="860" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#14182c">cold PayTo</text>
+  <text x="860" y="122" text-anchor="middle" font-size="11.5" fill="#18794e">0x8b6e...7Ff9</text>
+  <text x="860" y="140" text-anchor="middle" font-size="11.5" fill="#4f5878">merchant USDC/T</text>
+
+  <line x1="202" y1="115" x2="264" y2="115" stroke="#14182c" stroke-width="2" marker-end="url(#a-ink)"/>
+  <text x="233" y="103" text-anchor="middle" font-size="10.5" fill="#4f5878">buy_plan</text>
+
+  <line x1="462" y1="115" x2="524" y2="115" stroke="#18794e" stroke-width="2" marker-end="url(#a-green)"/>
+  <text x="493" y="103" text-anchor="middle" font-size="10.5" fill="#18794e">eth_call</text>
+
+  <line x1="722" y1="115" x2="780" y2="115" stroke="#18794e" stroke-width="2" marker-end="url(#a-green)"/>
+  <text x="751" y="103" text-anchor="middle" font-size="10.5" fill="#18794e">USDC</text>
+
+  <rect x="300" y="296" width="360" height="104" rx="6" fill="#ffffff" stroke="#c8cde0" stroke-width="1.5"/>
+  <text x="480" y="330" text-anchor="middle" font-size="15" font-weight="700" fill="#14182c">your Altana passkey wallet</text>
+  <text x="480" y="352" text-anchor="middle" font-size="11.5" fill="#4f5878">IthacaAccount / KeyStore on Celo</text>
+  <text x="480" y="372" text-anchor="middle" font-size="11.5" fill="#b47608">you keep custody · 1-tx revokeSession</text>
+
+  <polyline points="416,294 416,232 364,232 364,166" fill="none" stroke="#b47608" stroke-width="2" marker-end="url(#a-gold)"/>
+  <text x="348" y="224" text-anchor="end" font-size="11.5" fill="#b47608">1. grantSession(calls: [], expiry)</text>
+  <text x="348" y="242" text-anchor="end" font-size="11" fill="#4f5878">key cannot execute arbitrary calls</text>
+
+  <polyline points="544,294 544,232 624,232 624,166" fill="none" stroke="#18794e" stroke-width="2" marker-end="url(#a-green)"/>
+  <text x="640" y="224" text-anchor="start" font-size="11.5" fill="#18794e">2. approveTokenForPermit2(cap)</text>
+  <text x="640" y="242" text-anchor="start" font-size="11" fill="#4f5878">on-chain ceiling (fixes #164)</text>
+
+  <text x="480" y="444" text-anchor="middle" font-size="11.5" fill="#4f5878">pre-broadcast eth_call checks sig, cap, expiry &amp; revoke before gas</text>
+  <text x="480" y="464" text-anchor="middle" font-size="11" fill="#6f7aa3">even if a key leaks, transfer/approve is blocked by calls:[] &amp; Permit2 cap</text>
+</svg>

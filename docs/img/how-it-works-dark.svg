@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" role="img" aria-label="How Alarina works: two verified paths on Celo mainnet. Self-verified launch buyers get 50 percent off with zero CELO gas, enforced one per human nullifier. Standard and Altana smart-wallet buyers get 30 percent off with no passport scan and optional capped Permit2 auto-renewals.">
+  <defs>
+    <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f4f2ec"/></marker>
+    <marker id="a-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f2b035"/></marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#35d07f"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker>
+  </defs>
+  <rect width="960" height="500" fill="#0f1220"/>
+
+  <!-- Top Lane Label -->
+  <text x="32" y="42" font-size="12" font-weight="700" fill="#f2b035">PATH A · SELF-VERIFIED LAUNCH (50% OFF · $0 CELO GAS · 1 PER HUMAN)</text>
+
+  <!-- Path A Boxes -->
+  <rect x="32" y="58" width="188" height="96" rx="6" fill="#171c30" stroke="#39426b" stroke-width="1.5"/>
+  <text x="126" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ec">any Celo wallet</text>
+  <text x="126" y="112" text-anchor="middle" font-size="11.5" fill="#a8b0cc">MiniPay / MetaMask</text>
+  <text x="126" y="132" text-anchor="middle" font-size="11.5" fill="#f2b035">+ Self NFC passport</text>
+
+  <rect x="280" y="58" width="212" height="96" rx="6" fill="#231f14" stroke="#f2b035" stroke-width="1.5"/>
+  <text x="386" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ec">Rust Self Gate</text>
+  <text x="386" y="112" text-anchor="middle" font-size="11.5" fill="#f2b035">ownerOf(id) == payer</text>
+  <text x="386" y="132" text-anchor="middle" font-size="11.5" fill="#a8b0cc">1-per-nullifier lock</text>
+
+  <rect x="552" y="58" width="184" height="96" rx="6" fill="#102920" stroke="#35d07f" stroke-width="1.5"/>
+  <text x="644" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ec">Celo Mainnet</text>
+  <text x="644" y="112" text-anchor="middle" font-size="11.5" fill="#35d07f">eth_call -&gt; settle</text>
+  <text x="644" y="132" text-anchor="middle" font-size="11.5" fill="#a8b0cc">PayTo 0x8b6e...7Ff9</text>
+
+  <rect x="786" y="58" width="142" height="96" rx="6" fill="#171c30" stroke="#35d07f" stroke-width="1.5"/>
+  <text x="857" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ec">NullBot</text>
+  <text x="857" y="112" text-anchor="middle" font-size="11.5" fill="#35d07f">NULL-* code</text>
+  <text x="857" y="132" text-anchor="middle" font-size="11.5" fill="#a8b0cc">web or /redeem</text>
+
+  <!-- Path A Arrows -->
+  <line x1="222" y1="106" x2="276" y2="106" stroke="#f2b035" stroke-width="2" marker-end="url(#a-gold)"/>
+  <text x="249" y="95" text-anchor="middle" font-size="11" fill="#a8b0cc">402</text>
+
+  <line x1="494" y1="106" x2="548" y2="106" stroke="#35d07f" stroke-width="2" marker-end="url(#a-green)"/>
+  <text x="521" y="95" text-anchor="middle" font-size="11" fill="#35d07f">pass</text>
+
+  <line x1="738" y1="106" x2="782" y2="106" stroke="#35d07f" stroke-width="2" marker-end="url(#a-green)"/>
+
+  <!-- Rejection branch from Self Gate -->
+  <polyline points="386,156 386,196 548,196" fill="none" stroke="#f87171" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#a-red)"/>
+  <rect x="552" y="172" width="376" height="48" rx="6" fill="#2a1418" stroke="#f87171" stroke-width="1.3"/>
+  <text x="740" y="193" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">2nd wallet or unverified agent</text>
+  <text x="740" y="210" text-anchor="middle" font-size="11" fill="#fca5a5">HTTP 403 blocked ($0 spent)</text>
+
+  <!-- Divider -->
+  <line x1="32" y1="252" x2="928" y2="252" stroke="#252c48" stroke-width="1"/>
+
+  <!-- Bottom Lane Label -->
+  <text x="32" y="286" font-size="12" font-weight="700" fill="#a8b0cc">PATH B · STANDARD &amp; ALTANA SMART WALLETS (30% OFF · NO PASSPORT · OPTIONAL AUTO-RENEW)</text>
+
+  <!-- Path B Boxes -->
+  <rect x="32" y="304" width="188" height="96" rx="6" fill="#171c30" stroke="#39426b" stroke-width="1.5"/>
+  <text x="126" y="336" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ec">wallet or Altana</text>
+  <text x="126" y="358" text-anchor="middle" font-size="11.5" fill="#a8b0cc">passkey session</text>
+  <text x="126" y="378" text-anchor="middle" font-size="11.5" fill="#f2b035">calls:[] + Permit2 cap</text>
+
+  <rect x="280" y="304" width="212" height="96" rx="6" fill="#171c30" stroke="#39426b" stroke-width="1.5"/>
+  <text x="386" y="336" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ec">checkout or /mcp</text>
+  <text x="386" y="358" text-anchor="middle" font-size="11.5" fill="#a8b0cc">EIP-3009 or B402</text>
+  <text x="386" y="378" text-anchor="middle" font-size="11.5" fill="#a8b0cc">ERC-8021 tag appended</text>
+
+  <rect x="552" y="304" width="184" height="96" rx="6" fill="#102920" stroke="#35d07f" stroke-width="1.5"/>
+  <text x="644" y="336" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ec">Permit2 on Celo</text>
+  <text x="644" y="358" text-anchor="middle" font-size="11.5" fill="#35d07f">cap enforced on-chain</text>
+  <text x="644" y="378" text-anchor="middle" font-size="11.5" fill="#a8b0cc">reverts when spent</text>
+
+  <rect x="786" y="304" width="142" height="96" rx="6" fill="#171c30" stroke="#f2b035" stroke-width="1.5"/>
+  <text x="857" y="336" text-anchor="middle" font-size="15" font-weight="700" fill="#f4f2ec">auto-renew</text>
+  <text x="857" y="358" text-anchor="middle" font-size="11.5" fill="#f2b035">renewals.rs</text>
+  <text x="857" y="378" text-anchor="middle" font-size="11.5" fill="#a8b0cc">halts on revoke</text>
+
+  <line x1="222" y1="352" x2="276" y2="352" stroke="#f4f2ec" stroke-width="2" marker-end="url(#a-ink)"/>
+  <line x1="494" y1="352" x2="548" y2="352" stroke="#35d07f" stroke-width="2" marker-end="url(#a-green)"/>
+  <line x1="738" y1="352" x2="782" y2="352" stroke="#f2b035" stroke-width="2" marker-end="url(#a-gold)"/>
+
+  <!-- Footer -->
+  <text x="480" y="454" text-anchor="middle" font-size="11.5" fill="#a8b0cc">every settled tx carries ERC-8021 tag celo_b4429cac0fa0 · proceeds go straight to PayTo</text>
+  <text x="480" y="476" text-anchor="middle" font-size="11" fill="#6f7aa3">ERC-8004 identity #10234 on Celo Mainnet (42220) · live at https://alarina.sshal0mm.dev</text>
+</svg>
